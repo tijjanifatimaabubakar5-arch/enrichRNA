@@ -1,9 +1,9 @@
 Package: enrichRNA
-Title: What the Package Does (One Line, Title Case)
+Title: ORA Analysis and Graph Generation Functions
 Version: 0.0.0.9000
 Authors@R: 
-    person("First", "Last", , "first.last@example.com", role = c("aut", "cre"))
-Description: What the package does (one paragraph).
+    person("Justus", "Vogel", , "juvo2006@gmail.com", role = c("aut", "cre"))
+Description: Provides functions for performing ORA analysis and generating graphs.
 License: `use_mit_license()`, `use_gpl3_license()` or friends to pick a
     license
 Config/roxygen2/version: 8.1.1
