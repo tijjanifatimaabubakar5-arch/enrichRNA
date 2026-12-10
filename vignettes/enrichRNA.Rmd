@@ -1,0 +1,97 @@
+---
+title: "enrichRNA user manual"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{enrichRNA user manual}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>",
+                      message = FALSE, warning = FALSE)
+```
+
+## Overview
+
+enrichRNA runs a complete RNA-seq analysis in four steps:
+
+1. `import_counts()`: read counts and a sample table, remove low-expressed genes
+2. `run_de()`: find differentially expressed genes (DEGs) with edgeR
+3. `run_ora()`: over-representation analysis with GO and KEGG
+4. `deg_graphs()`: dotplot, cnetplot and treeplot, saved to Excel
+
+## Installation
+
+```{r, eval = FALSE}
+# install.packages("devtools")
+devtools::install_github("tijjanifatimaabubakar5-arch/enrichRNA")
+```
+
+## Example data
+
+The package includes the E-MTAB-2523 dataset: colorectal carcinoma and
+normal tissue from 18 samples (12 carcinoma, 6 normal). Six patients have
+both a tumour and a normal sample, so the data is partially paired.
+
+```{r}
+library(enrichRNA)
+extdata     <- system.file("extdata", package = "enrichRNA")
+counts_file <- list.files(extdata, pattern = "counts", full.names = TRUE)
+sample_file <- list.files(extdata, pattern = "sample", full.names = TRUE)
+```
+
+## Step 1: import and filter
+
+Genes with a mean log2 CPM below `cutoff` are removed. They carry too
+little information to be tested and would only make the FDR correction
+stricter.
+
+```{r}
+dge <- import_counts(counts_file, sample_file, cutoff = 1)
+dge
+```
+
+## Step 2: differential expression
+
+`run_de()` normalizes the counts (TMM) and fits an edgeR quasi-likelihood
+model. With `paired = TRUE`, the patient is included in the design, so each
+tumour is compared with its own normal tissue where possible.
+
+```{r}
+degs <- run_de(dge, fdr = 0.05, lfc = 1, paired = TRUE)
+head(degs)
+```
+
+## Step 3: enrichment analysis
+
+`run_ora()` converts gene symbols to Entrez IDs and runs GO and KEGG
+over-representation analysis. KEGG needs an internet connection. A small
+share of symbols cannot be converted and are skipped.
+
+```{r}
+ora <- run_ora(degs)
+head(as.data.frame(ora$go)[, c("Description", "p.adjust", "Count")])
+head(as.data.frame(ora$kegg)[, c("Description", "p.adjust", "Count")])
+```
+
+## Step 4: plots and Excel export
+
+`deg_graphs()` writes the results and the plots to an Excel file.
+
+```{r, eval = FALSE}
+deg_graphs(ora$go,   filename = "GO_results.xlsx")
+deg_graphs(ora$kegg, filename = "KEGG_results.xlsx")
+```
+
+The same plots can be shown directly with enrichplot:
+
+```{r, fig.width = 7, fig.height = 5}
+enrichplot::dotplot(ora$kegg, showCategory = 10)
+```
+
+## Session info
+
+```{r}
+sessionInfo()
+```
