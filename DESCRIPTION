@@ -15,3 +15,7 @@ Imports:
     enrichplot,
     openxlsx,
     org.Hs.eg.db
+Suggests: 
+    knitr,
+    rmarkdown
+VignetteBuilder: knitr
