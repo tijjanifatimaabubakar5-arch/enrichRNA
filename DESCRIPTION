@@ -6,7 +6,7 @@ Authors@R:
 Description: Provides functions for performing ORA analysis and generating graphs.
 License: `use_mit_license()`, `use_gpl3_license()` or friends to pick a
     license
-Config/roxygen2/version: 8.1.1
+Config/roxygen2/version: 8.1.2
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 Imports: 

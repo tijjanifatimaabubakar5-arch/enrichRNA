@@ -4,21 +4,34 @@
 \alias{deg_graphs}
 \title{Create three relevant graphs based on ORA data}
 \usage{
-deg_graphs(ora_results, filename = "workbook_1.xlsx")
+deg_graphs(
+  ora_results,
+  filename = "ora_graphs.xlsx",
+  width = 6,
+  height = 4,
+  categories = 5
+)
 }
 \arguments{
-\item{ora_results}{The results from the ORA, can use either genome
-ontology or KEGG data.}
+\item{ora_results}{ORA, can use either genome ontology or KEGG data,
+e.g. one item from the list created by run_ora.}
 
 \item{filename}{The name of the excel sheet that is to be created with
 with this function.}
+
+\item{width}{Width of the graphs. Default 6.}
+
+\item{height}{Height of the graphs. Default 4.}
+
+\item{categories}{Number of enriched categories shown in the graphs.
+Default 5.}
 }
 \value{
 none
 }
 \description{
 Uses either gene ontology or kegg ORA data to create an excel sheet
-containing a cnetplot, a dotplot and a tree plot based on the data.
+containing a cnet plot, a dotplot and a treeplot based on the data.
 }
 \examples{
 \dontrun{

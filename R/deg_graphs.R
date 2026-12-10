@@ -1,12 +1,16 @@
 #' Create three relevant graphs based on ORA data
 #'
 #' Uses either gene ontology or kegg ORA data to create an excel sheet
-#' containing a cnetplot, a dotplot and a tree plot based on the data.
+#' containing a cnet plot, a dotplot and a treeplot based on the data.
 #'
-#' @param ora_results The results from the ORA, can use either genome
-#'  ontology or KEGG data.
+#' @param ora_results ORA, can use either genome ontology or KEGG data,
+#'  e.g. one item from the list created by run_ora.
 #' @param filename The name of the excel sheet that is to be created with
 #'  with this function.
+#' @param width Width of the graphs. Default 6.
+#' @param height Height of the graphs. Default 4.
+#' @param categories Number of enriched categories shown in the graphs.
+#'  Default 5.
 #'
 #' @returns none
 #' @export
@@ -15,37 +19,40 @@
 #' \dontrun{
 #' DEGgraphs(ora_results$go)
 #' }
-deg_graphs <- function(ora_results, filename = "workbook_1.xlsx") {
+deg_graphs <- function(ora_results, filename = "ora_graphs.xlsx", width = 6, height = 4, categories = 5) {
   file <- openxlsx::createWorkbook()
-  openxlsx::addWorksheet(file, "data")
+  openxlsx::addWorksheet(file, "graphs")
 
-  cnet_plot <- enrichplot::cnetplot(ora_results, showCategory = 5)
+  # cnet plot
+  cnet_plot <- enrichplot::cnetplot(ora_results, showCategory = categories)
   print(cnet_plot)
   openxlsx::insertPlot(file,
-                       "data",
-                       width = 6,
-                       height = 4,
+                       "graphs",
+                       width = width,
+                       height = height,
                        startRow = 1,
                        startCol = 1)
 
-  dot_plot <- enrichplot::dotplot(ora_results, showCategory = 5)
+  # dotplot
+  dot_plot <- enrichplot::dotplot(ora_results, showCategory = categories)
   print(dot_plot)
   openxlsx::insertPlot(file,
-                       "data",
-                       width = 6,
-                       height = 4,
+                       "graphs",
+                       width = width,
+                       height = height,
                        startRow = 1,
                        startCol = 10)
 
+  # treeplot
   termsim <- enrichplot::pairwise_termsim(ora_results)
-  tree_plot <- enrichplot::treeplot(termsim, showCategory = 10)
+  tree_plot <- enrichplot::treeplot(termsim, showCategory = categories)
   print(tree_plot)
   openxlsx::insertPlot(file,
-                       "data",
-                       width = 6,
-                       height = 4,
+                       "graphs",
+                       width = width,
+                       height = height,
                        startRow = 1,
                        startCol = 20)
 
-  openxlsx::saveWorkbook(file, file = filename, overwrite = TRUE)
+  openxlsx::saveWorkbook(file, file = filename, overwrite = TRUE) # saves workbook in wd
 }

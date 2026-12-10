@@ -4,7 +4,12 @@
 \alias{run_ora}
 \title{Perform an ORA}
 \usage{
-run_ora(degs, orgdb = org.Hs.eg.db::org.Hs.eg.db, organism = "hsa")
+run_ora(
+  degs,
+  orgdb = org.Hs.eg.db::org.Hs.eg.db,
+  organism = "hsa",
+  pvalue = 0.05
+)
 }
 \arguments{
 \item{degs}{A data frame of DEGs, as returned by \code{\link[=run_de]{run_de()}}}
@@ -14,6 +19,8 @@ default is the human database.}
 
 \item{organism}{The organism code that is used in the KEGG analysis function.
 default is '"hsa"', for human}
+
+\item{pvalue}{The p-value cutoff used by the enrich functions. Default 0.05.}
 }
 \value{
 A list containing both the GO and KEGG analysis results
